@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ movie.title }}</h2>
+
+<img src="{{ movie.poster.url }}" width="300">
+
+<p>{{ movie.description }}</p>
+
+<p>Год: {{ movie.year }}</p>
+<p>Страна: {{ movie.country }}</p>
+<p>Режиссер: {{ movie.director }}</p>
+<p>Длительность: {{ movie.duration }}</p>
+<p>Рейтинг: {{ movie.rating }}</p>
+
+<h3>Жанры</h3>
+
+{% for genre in movie.genres.all %}
+    <a href="{% url 'genre_list' genre.id %}">{{ genre.name }}</a>
+{% endfor %}
+
+
+<hr>
+
+<a href="{% url 'movie_edit' movie.id %}">Редактировать</a>
+<a href="{% url 'movie_delete' movie.id %}">Удалить</a>
+<a href="{% url 'vip_create' movie.id %}">VIP место</a>
+
+<hr>
+
+<h3>Комментарии</h3>
+
+{% for comment in comments %}
+
+    <p>
+        <strong>{{ comment.user.username }}</strong>
+        :
+        {{ comment.text }}
+    </p>
+
+{% empty %}
+
+    <p>Комментариев нет</p>
+
+{% endfor %}
+
+<hr>
+
+{% if user.is_authenticated %}
+
+<form method="POST" action="{% url 'comment_create' movie.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Добавить комментарий</button>
+</form>
+
+{% else %}
+
+<p>Войдите чтобы оставить комментарий</p>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+<head>
+    <meta charset="UTF-8">
+    <title>CineBoard</title>
+</head>
+<body>
+
+    <h1>CineBoard</h1>
+
+    <a href="{% url 'movie_list' %}">Главная</a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'movie_add' %}">Добавить фильм</a>
+        <a href="/accounts/logout/">Выйти</a>
+    {% else %}
+        <a href="/accounts/login/">Войти</a>
+        <a href="/accounts/register/">Регистрация</a>
+    {% endif %}
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

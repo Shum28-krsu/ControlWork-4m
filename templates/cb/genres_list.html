@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Фильмы по жанру</h2>
+
+{% for movie in movies %}
+
+    <h3>{{ movie.title }}</h3>
+
+    <img src="{{ movie.poster.url }}" width="200">
+
+    <a href="{% url 'movie_detail' movie.id %}">
+        Подробнее
+    </a>
+
+    <hr>
+
+{% endfor %}
+
+{% endblock %}
